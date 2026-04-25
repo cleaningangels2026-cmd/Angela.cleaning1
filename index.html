@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angela's Cleaning — Quality & Shine Guaranteed</title>
+  <meta name="description" content="Angela's Cleaning: Professional cleaning services in Plano, TX. Quality & Shine Guaranteed. Sparkle Clean, Fresh Shine, Pure Touch, Crystal Clear, Bright Home, Elite Shine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0c1029;
+      --navy-light: #141a3a;
+      --navy-mid: #1a2248;
+      --gold: #d4a843;
+      --gold-light: #e8c96a;
+      --gold-bright: #f5d96e;
+      --cream: #faf6ee;
+      --cream-dark: #f0e8d8;
+      --white: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-muted: #6b6b80;
+      --font-display: 'Playfair Display', serif;
+      --font-elegant: 'Cormorant Garamond', serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===== SPARKLE PARTICLES ===== */
+    .sparkle-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      overflow: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(12,16,41,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212,168,67,0.2);
+      transition: all 0.4s;
+    }
+    nav.scrolled {
+      padding: 0.7rem 3rem;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+    .nav-brand img {
+      height: 50px;
+      width: auto;
+      border-radius: 6px;
+    }
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .nav-brand-text span {
+      display: block;
+      font-family: var(--font-elegant);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 0.6rem 1.6rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover {
+      background: var(--gold-light);
+      box-shadow: 0 0 20px rgba(212,168,67,0.4);
+    }
+
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .nav-toggle span {
+      display: block; width: 22px; height: 2px;
+      background: var(--gold); margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 75% 50%, rgba(212,168,67,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 20% 80%, rgba(212,168,67,0.05) 0%, transparent 50%);
+    }
+
+    /* Sparkle dots in hero */
+    .hero-sparkles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .sparkle-dot {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) var(--delay, 0s) infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Gold curved lines */
+    .hero-curve {
+      position: absolute;
+      width: 600px; height: 600px;
+      border: 1px solid rgba(212,168,67,0.15);
+      border-radius: 50%;
+      top: -200px; right: -150px;
+    }
+    .hero-curve:nth-child(2) {
+      width: 400px; height: 400px;
+      top: auto; bottom: -100px; left: -100px; right: auto;
+      border-color: rgba(212,168,67,0.1);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 8rem 3rem 4rem;
+      width: 100%;
+    }
+
+    .hero-text { }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-tag::before {
+      content: '✦';
+      font-size: 0.9rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero h1 .gold { color: var(--gold); }
+    .hero h1 .script {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .hero-slogan {
+      font-family: var(--font-elegant);
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-top: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      margin-top: 1.2rem;
+      max-width: 480px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2.2rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+    }
+    .btn-gold:hover {
+      box-shadow: 0 8px 30px rgba(212,168,67,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline-light:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-image {
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-image img {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 8px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      border: 2px solid rgba(212,168,67,0.2);
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border: 1px solid rgba(212,168,67,0.1);
+      border-radius: 12px;
+      z-index: -1;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== GOLD DIVIDER ===== */
+    .gold-divider {
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+      position: relative;
+    }
+    .gold-divider::before {
+      content: '✦';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--cream);
+      padding: 0 1rem;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 6rem 3rem; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-label::before, .section-label::after {
+      content: '✦';
+      font-size: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .section-title.light { color: var(--white); }
+
+    .section-subtitle {
+      font-family: var(--font-elegant);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+    .section-subtitle.light { color: rgba(255,255,255,0.6); }
+
+    /* ===== SERVICES ===== */
+    .services {
+      background: var(--cream);
+      position: relative;
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(212,168,67,0.15);
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(212,168,67,0.12);
+      border-color: rgba(212,168,67,0.3);
+    }
+
+    .service-icon {
+      width: 70px; height: 70px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, rgba(212,168,67,0.1), rgba(212,168,67,0.05));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border: 1px solid rgba(212,168,67,0.2);
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-us {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .why-us::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 50% at 80% 20%, rgba(212,168,67,0.06) 0%, transparent 60%);
+    }
+
+    .why-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .why-header { text-align: center; margin-bottom: 4rem; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(212,168,67,0.1);
+      background: rgba(255,255,255,0.02);
+      transition: all 0.3s;
+    }
+    .why-item:hover {
+      border-color: rgba(212,168,67,0.3);
+      background: rgba(212,168,67,0.04);
+    }
+
+    .why-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .why-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .why-item p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* ===== GALLERY BANNER ===== */
+    .gallery-banner {
+      background: var(--cream-dark);
+      padding: 5rem 3rem;
+    }
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .gallery-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .gallery-images img {
+      width: 100%;
+      border-radius: 6px;
+      border: 2px solid rgba(212,168,67,0.15);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .gallery-images img:first-child {
+      grid-row: span 2;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: var(--white);
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-header { text-align: center; margin-bottom: 4rem; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 3rem;
+    }
+
+    .contact-info {
+      background: var(--navy);
+      padding: 3rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-info::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -30%;
+      width: 300px; height: 300px;
+      border: 1px solid rgba(212,168,67,0.08);
+      border-radius: 50%;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-info .tagline {
+      font-family: var(--font-elegant);
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .contact-detail-icon {
+      width: 44px; height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212,168,67,0.1);
+      border: 1px solid rgba(212,168,67,0.2);
+      border-radius: 50%;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .contact-detail-value {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .contact-detail-value a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-detail-value a:hover { color: var(--gold); }
+
+    .contact-form {
+      padding: 2rem 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.08);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+      outline: none;
+      border-radius: 2px;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-group select { cursor: pointer; }
+
+    .btn-submit { width: 100%; justify-content: center; padding: 1.1rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      padding: 3rem;
+      text-align: center;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .footer-slogan {
+      font-family: var(--font-elegant);
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      nav { padding: 0.8rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(12,16,41,0.98);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid rgba(212,168,67,0.2);
+      }
+      section { padding: 4rem 1.5rem; }
+      .hero-content { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-image { order: -1; }
+      .hero-image img { max-width: 320px; margin: 0 auto; display: block; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-container { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">
+      <img src="images/logo-brand.png" alt="Angela's Cleaning">
+      <div class="nav-brand-text">
+        Angela's Cleaning
+        <span>Professional Services</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+19038641419" class="nav-cta">📞 Call Now</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-sparkles">
+      <div class="sparkle-dot" style="top:10%;left:15%;--dur:2.5s;--delay:0s"></div>
+      <div class="sparkle-dot" style="top:20%;left:60%;--dur:3.2s;--delay:0.5s"></div>
+      <div class="sparkle-dot" style="top:40%;left:80%;--dur:2.8s;--delay:1s"></div>
+      <div class="sparkle-dot" style="top:60%;left:25%;--dur:3.5s;--delay:0.3s"></div>
+      <div class="sparkle-dot" style="top:75%;left:70%;--dur:2.2s;--delay:0.8s"></div>
+      <div class="sparkle-dot" style="top:30%;left:45%;--dur:4s;--delay:1.2s"></div>
+      <div class="sparkle-dot" style="top:85%;left:40%;--dur:3s;--delay:0.6s"></div>
+      <div class="sparkle-dot" style="top:15%;left:85%;--dur:2.7s;--delay:0.2s"></div>
+      <div class="sparkle-dot" style="top:50%;left:10%;--dur:3.8s;--delay:0.9s"></div>
+      <div class="sparkle-dot" style="top:65%;left:55%;--dur:2.4s;--delay:1.5s"></div>
+      <div class="sparkle-dot" style="top:5%;left:40%;--dur:3.3s;--delay:0.4s"></div>
+      <div class="sparkle-dot" style="top:90%;left:85%;--dur:2.6s;--delay:0.7s"></div>
+    </div>
+    <div class="hero-curve"></div>
+    <div class="hero-curve"></div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-tag">Professional Cleaning Services</div>
+        <h1><span class="script">Angela's</span><br><span class="gold">Cleaning</span></h1>
+        <p class="hero-slogan">"Quality & Shine Guaranteed"</p>
+        <p class="hero-desc">Bringing sparkle and freshness to every home in Plano, TX and surrounding areas. Professional, reliable, and thorough — every time.</p>
+        <div class="hero-actions">
+          <a href="tel:+19038641419" class="btn btn-gold">📞 +1 (903) 864-1419</a>
+          <a href="#services" class="btn btn-outline-light">Our Services</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero-quality.png" alt="Quality & Shine Guaranteed">
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-container">
+      <div class="services-header reveal">
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">Our Cleaning Services</h2>
+        <p class="section-subtitle">From deep cleaning to regular maintenance, we deliver sparkling results tailored to your needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">✨</div>
+          <h3>Sparkle Clean Services</h3>
+          <p>Our signature deep cleaning that leaves every surface gleaming. Thorough attention to detail for a home that truly sparkles.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🧽</div>
+          <h3>Fresh Shine Cleaning</h3>
+          <p>Regular maintenance cleaning to keep your home consistently fresh and shining. Perfect for weekly or bi-weekly schedules.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🏠</div>
+          <h3>Pure Touch Cleaning</h3>
+          <p>Eco-friendly cleaning using safe, non-toxic products. A pure clean that's gentle on your home and the environment.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">💎</div>
+          <h3>Crystal Clear Cleaning</h3>
+          <p>Specialized cleaning for windows, glass surfaces, and mirrors. See the world through crystal clear results.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🧹</div>
+          <h3>Bright Home Cleaning</h3>
+          <p>Complete home cleaning that brightens every room. From kitchens to bedrooms, we make your entire home glow.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">👑</div>
+          <h3>Elite Shine Services</h3>
+          <p>Our premium package with VIP treatment. Includes all services plus extras like organizing, sanitizing, and aromatherapy touches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-us" id="why">
+    <div class="why-container">
+      <div class="why-header reveal">
+        <div class="section-label">Why Angela's Cleaning</div>
+        <h2 class="section-title light">Why Customers Trust Us</h2>
+        <p class="section-subtitle light">We don't just clean — we transform your space and guarantee your satisfaction.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <div class="why-icon">⭐</div>
+          <h3>Quality Guaranteed</h3>
+          <p>We stand behind every clean. If you're not 100% satisfied, we'll come back and make it right — no questions asked.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">🔒</div>
+          <h3>Trusted & Insured</h3>
+          <p>Fully insured and background-checked professionals you can trust in your home with complete peace of mind.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">🕐</div>
+          <h3>Flexible Scheduling</h3>
+          <p>We work around your schedule. Book weekly, bi-weekly, monthly, or one-time deep cleans at your convenience.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">💛</div>
+          <h3>Personal Touch</h3>
+          <p>Every home is unique. We customize our cleaning to your specific needs and preferences, every single visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- GALLERY BANNER -->
+  <section class="gallery-banner">
+    <div class="gallery-container">
+      <div class="gallery-images reveal">
+        <img src="images/logo-brand.png" alt="Angela's Cleaning Brand">
+        <img src="images/hero-quality.png" alt="Quality Service">
+        <img src="images/services-list.png" alt="Our Services">
+      </div>
+      <div class="reveal">
+        <div class="section-label">Our Promise</div>
+        <h2 class="section-title">A Sparkling Home,<br>Every Time</h2>
+        <p class="section-subtitle" style="margin-top: 1rem; max-width: 500px; color: var(--text-muted); font-size: 1rem; line-height: 1.8; font-style: normal; font-family: var(--font-body);">
+          At Angela's Cleaning, we believe that a clean home is a happy home. Our professional team brings dedication, attention to detail, and a personal touch to every job. From the first wipe to the final shine, we treat your home like our own.
+        </p>
+        <a href="#contact" class="btn btn-gold" style="margin-top: 2rem;">Get a Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-container">
+      <div class="contact-header reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Book Your Cleaning Today</h2>
+        <p class="section-subtitle">Ready for a sparkling home? Reach out and we'll have you scheduled in no time.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Angela's Cleaning</h3>
+          <p class="tagline">"Quality & Shine Guaranteed"</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value">
+                <a href="tel:+19038641419">+1 (903) 864-1419</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Address</div>
+              <div class="contact-detail-value">
+                Chisholm Place, Unit 202<br>
+                1001 W Park Boulevard<br>
+                Plano, TX 75075
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div>
+              <div class="contact-detail-label">Hours</div>
+              <div class="contact-detail-value">
+                Monday — Saturday<br>
+                7:00 AM — 7:00 PM
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem; padding: 1.2rem; background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.2); border-radius: 4px;">
+            <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem; line-height: 1.6;">
+              <strong style="color: var(--gold);">✦ Free Estimates</strong><br>
+              Call us for a no-obligation quote. We'll assess your needs and provide a fair, transparent price.
+            </p>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service" name="service">
+              <option value="">Select a service</option>
+              <option value="sparkle">Sparkle Clean Services</option>
+              <option value="fresh">Fresh Shine Cleaning</option>
+              <option value="pure">Pure Touch Cleaning</option>
+              <option value="crystal">Crystal Clear Cleaning</option>
+              <option value="bright">Bright Home Cleaning</option>
+              <option value="elite">Elite Shine Services</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your cleaning needs..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-submit">✨ Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Angela's Cleaning</div>
+    <div class="footer-slogan">"Quality & Shine Guaranteed"</div>
+    <div class="footer-copy">© 2025 Angela's Cleaning — All Rights Reserved | Plano, TX</div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Form — opens email (can be changed to WhatsApp or backend)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+      const service = document.getElementById('service');
+      const serviceText = service.options[service.selectedIndex].text;
+      const message = document.getElementById('message').value;
+
+      const subject = encodeURIComponent(`Cleaning Inquiry from ${name}`);
+      let body = `Name: ${name}\n`;
+      if (phone) body += `Phone: ${phone}\n`;
+      if (email) body += `Email: ${email}\n`;
+      if (service.value) body += `Service: ${serviceText}\n`;
+      if (message) body += `\nMessage:\n${message}`;
+
+      window.location.href = `mailto:?subject=${subject}&body=${encodeURIComponent(body)}`;
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓ Opening Email...';
+      setTimeout(() => { btn.innerHTML = orig; }, 3000);
+    }
+  </script>
+</body>
+</html>
